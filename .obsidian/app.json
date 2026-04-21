@@ -1,0 +1,8 @@
+{
+  "defaultNoteLocation": "currentTab",
+  "alwaysUpdateLinks": true,
+  "startupBlankNote": false,
+  "newFileLocation": "currentTab",
+  "showLineNumber": true,
+  "readableLineLength": false
+}

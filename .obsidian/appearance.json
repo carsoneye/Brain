@@ -1,0 +1,9 @@
+{
+  "showRibbon": true,
+  "cssTheme": "Minimal",
+  "translucency": true,
+  "enabledCssSnippets": [
+    "dashboard"
+  ],
+  "accentColor": "#db8a8a"
+}
