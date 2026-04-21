@@ -20,10 +20,5 @@ Real-money grade bot defense. Turnstile is sufficient for credit-only demo; real
 ## Integration Shape
 JavaScript SDK, server-side verification API.
 
-## Alternatives
-- Cloudflare Turnstile (current, free tier)
-- reCAPTCHA Enterprise
-- hCaptcha
-
 ## Decision Rationale
 Turnstile free tier → Arkose paid tier at real-money launch. Step function in bot defense quality.

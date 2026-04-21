@@ -86,6 +86,10 @@ Two files, different purposes, both exist in repo root:
 
 **Read order:** STATE.md first (operational truth), PHASE.md second (narrative context when needed).
 
+## Symlink Loop Safety
+
+`99-repo-readonly/` is one half of a bidirectional symlink loop (`Brain/99-repo-readonly/ → gamblino`, `gamblino/.brain/ → Brain`). Brain reads only specific paths — never recurse through `99-repo-readonly/.brain/` which points back to this vault. See [[00-meta/agent-topology]] §Symlink Loop for the full invariant and exclusion rules.
+
 ## Related
 
 - [[00-meta/agent-topology]]

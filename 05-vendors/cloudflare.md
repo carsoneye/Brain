@@ -23,6 +23,3 @@ Turnstile → [[05-vendors/arkose-labs]] for real-money bot defense.
 ## Integration Shape
 DNS proxy, Turnstile JavaScript widget + server verification.
 
-## Alternatives
-- Fastly
-- AWS CloudFront

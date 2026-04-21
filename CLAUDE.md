@@ -42,7 +42,7 @@ Gamblino — agentic project brain.
 | New entity | Relevant folder atomic note |
 | Feature defined | `04-phases/` phase note |
 | Raw source ingested | `raw/<name>.md` (immutable after write) |
-| Vendor evaluated | `05-vendors/<name>.md` (even if rejected) |
+| Vendor evaluated | `05-vendors/<name>.md` (even if rejected — profile documents why the vendor fits, not tournament comparisons; category comparisons go stale fast and aren't load-bearing) |
 | ADR shipped | `03-architecture/` atomic note (live-mirror from `99-repo-readonly/docs/adr/`) |
 | Handoff processed | Log in `log.md` + append `00-meta/handoffs-outbound/processed-manifest.md` |
 

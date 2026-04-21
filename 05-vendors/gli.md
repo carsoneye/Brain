@@ -17,10 +17,5 @@ Future — alternative to iTech Labs.
 ## Why
 Gold standard for regulated markets. Required by jurisdictions beyond Curaçao.
 
-## Alternatives
-- [[05-vendors/itech-labs]] (faster, crypto-friendly)
-- BMM Testlabs
-- eCOGRA
-
 ## Decision Rationale
 Consider GLI if expanding to regulated markets that require GLI-certified games. iTech Labs preferred for initial Curaçao launch.

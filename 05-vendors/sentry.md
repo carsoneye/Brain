@@ -20,7 +20,3 @@ In use — free tier.
 ## Integration Shape
 SDK integration (Next.js), automatic error capture, performance tracing.
 
-## Alternatives
-- Bugsnag
-- LogRocket
-- Self-hosted Sentry

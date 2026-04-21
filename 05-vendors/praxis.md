@@ -20,10 +20,5 @@ Aggregates multiple fiat payment providers behind a single integration. Cashier 
 ## Integration Shape
 Single API integration, multiple payment methods surfaced through Praxis Cashier.
 
-## Alternatives
-- Direct integration with individual PSPs
-- Corefy
-- Paymentwall
-
 ## Decision Rationale
 One integration, many providers. Reduces vendor management overhead for fiat.

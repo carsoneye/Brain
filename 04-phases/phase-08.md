@@ -41,7 +41,8 @@ Credit wallet system with currency-typed ledger. Architectural hooks for real-mo
 - [ ] TopBar balance pill (real-time updates)
 - [ ] ADR-0012 (currency-typed ledger)
 - [ ] ADR-0013 (limits in wallet API)
-- [ ] ADR-0014 (TBD — third ADR spawned this phase)
+- [ ] ADR-0014 (MaxMind GeoIP & VPN Detection)
+- [ ] ADR-0016 (Wallet-limits regulatory asymmetry)
 
 ## Exit Criteria
 - [ ] User can create wallet, receive signup bonus, claim daily top-up
@@ -81,6 +82,32 @@ Commit `3e981c3`. Files: `gamblino:src/lib/wallet/transact.ts`, `gamblino:src/li
 - Five fast-check properties including race-safe idempotency
 - 69/69 tests passing
 
+### T7 — Account-Event + Geo Writers (✓ shipped)
+Commits `cad182a`, `f609b97`. Files: `gamblino:drizzle/migrations/0005_yellow_maestro.sql`, `gamblino:src/db/schema.ts`, `gamblino:src/lib/geo/write.ts` (new), `gamblino:src/lib/http/request-context.ts` (new), `gamblino:src/lib/auth/magic-link-first-load.ts` (new + test), `gamblino:src/lib/auth/signup.ts`, `gamblino:src/app/(auth)/signin/actions.ts`, `gamblino:src/components/shell/top-bar.tsx`, `gamblino:src/app/(app)/layout.tsx`.
+
+- Unique partial index `account_events_signup_once` — race-safe dedup: at most one signup event per user forever at DB layer
+- `'logout'` added to `geo_event_source` enum
+- `isUniqueViolation` walks `err.cause` chain (Drizzle wraps PostgresError)
+- Three-state `reader` param on `writeUserGeoEvent`: `undefined` → env reader, `null` → skip lookup, explicit → use it
+- Null-geo-reader writes row with null geo fields (audit-gap avoidance > sparse rows)
+- Audit-failure-tolerant: signin/logout/magic-link wrap audit in try/catch. Signup is the exception (audit inside signup tx, failure rolls back user creation)
+- Magic-link returning-user login events NOT captured (no request context in NextAuth `events.signIn`). Gap for Phase 8b / Phase 11
+- IP-spoofing fix: `x-real-ip` preferred over `x-forwarded-for` first-hop. Full rightmost-non-private XFF traversal deferred to Phase 18
+- 100/100 tests passing (was 96)
+
+### T5 — Wallet-Limits Enforcement (✓ shipped)
+Commit `db17dde`. Files: `gamblino:drizzle/migrations/0006_square_logan.sql`, `gamblino:src/db/schema.ts`, `gamblino:src/lib/events/schema.ts` + test, `gamblino:src/lib/wallet/limits.ts` (new + test + props test), `gamblino:src/lib/wallet/transact.ts` + test, `gamblino:src/app/(app)/casino/limits/page.tsx` (new), `gamblino:src/app/(app)/casino/limits/actions.ts` (new), `gamblino:src/app/(app)/casino/limits/limit-form.tsx` (new), `gamblino:docs/adr/0016-wallet-limits-regulatory-asymmetry.md` (new).
+
+- Schema: `walletLimitKind += 'wager'`; `accountEventKind += 'limit_breach_rejected'`; unique partial index on `(payload->>'limitId') WHERE kind='limit_effective'`
+- Asymmetry: `amount > active` → immediate; `amount < active` → `now() + 24h`; `amount == active` → `LimitUnchangedError` (no no-op rows)
+- Wager enforcement on `bet_stake`; deposit enforcement on `daily_grant`; loss + session scaffolded only (TODO stubs)
+- `limit_effective` fires lazily on wallet ops via SAVEPOINT — no cron, exactly-once via unique partial index
+- `limit_breach_rejected` written outside rolled-back tx (fresh `db.transaction()`) so farming-detection signal persists
+- Append-only trigger workaround: `at: Date` param for time travel in tests instead of `UPDATE effective_at`
+- UI: server-rendered limits page with active + pending display, enforcement-coming-soon disclosures on loss/session
+- ADR-0016 shipped
+- 127/127 tests passing (was 100; +27)
+
 ### Lefthook Fix (✓ shipped)
 Commit `fed280f`. Already logged in [[08-decisions/decision-log]].
 
@@ -89,6 +116,11 @@ Commit `fed280f`. Already logged in [[08-decisions/decision-log]].
 2. **`SET LOCAL statement_timeout` placement** as first statement in tx (before any `SELECT`) — bounds lock acquisition itself
 3. **Unreachable-error-type fix** codified as review pattern: clarity not defense
 4. **`ParseAmountError` with typed rejection codes** — error surface for T11 transaction history
+5. **Unique partial index as race-safe dedup** — `account_events_signup_once` enforces at-most-one-signup invariant at DB layer, concurrent inserts catch 23505 quietly (T7)
+6. **IP trust order: `x-real-ip` over `x-forwarded-for`** — prevents client-spoofable geo capture on misconfigured ingress (T7)
+7. **SAVEPOINT for try-insert inside larger tx** — nested `tx.transaction()` creates PG SAVEPOINT, rolls back cleanly without poisoning outer tx (T5)
+8. **`limit_breach_rejected` written outside rolled-back tx** — audit event persists even when debit is rejected, preserving Phase 11 farming-detection signal (T5)
+9. **Append-only + time travel via `at` param** — any time-dependent lookup takes optional `at: Date` for test/historical queries without violating append-only triggers (T5)
 
 ## Scope Guardrail
 This phase is **wallet & ledger maturity only**. Identity, real-time, observability, legal/RG, and onboarding are preserved as foundation-track drafts and will be inserted into the arc as future phases or folded into game phases as needed.
@@ -99,12 +131,14 @@ This phase is **wallet & ledger maturity only**. Identity, real-time, observabil
 ## ADRs Spawned
 - ADR-0012: Currency-typed ledger
 - ADR-0013: Limits enforced in wallet API
-- ADR-0014: TBD
+- ADR-0014: MaxMind GeoIP & VPN Detection
+- ADR-0016: Wallet-limits regulatory asymmetry
 
 ## Open Questions
 - Daily top-up claim mechanic: manual click vs automatic on first request?
 - Welcome bonus values (10K/2.5K): flagged for revision based on Phase 8 feel
-- ADR-0014 subject: needs confirmation
+- `isUniqueViolation` cause-walk chore: `src/lib/auth/signup.ts` has shallow version, needs normalizing to shared helper
+- Magic-link returning-user login events: gap for Phase 8b / Phase 11
 
 ## Retro
 > Pending — phase not yet shipped.

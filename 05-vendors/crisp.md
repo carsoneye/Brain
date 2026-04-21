@@ -20,7 +20,3 @@ In use — free tier.
 ## Integration Shape
 JavaScript widget embed.
 
-## Alternatives
-- Intercom
-- Zendesk
-- Tawk.to (free)

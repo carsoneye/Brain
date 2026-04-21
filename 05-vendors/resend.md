@@ -20,7 +20,3 @@ In use — free tier.
 ## Integration Shape
 API-driven. React Email templates.
 
-## Alternatives
-- SendGrid
-- Postmark
-- AWS SES

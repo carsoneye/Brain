@@ -20,10 +20,5 @@ Crypto-friendly, fast turnaround, common pick for Curaçao operators. Understand
 ## Process
 4-6 month certification cycle. Submission: pure game logic (src/lib/games/*), provably-fair primitives, distribution test results, deployment process documentation.
 
-## Alternatives
-- [[05-vendors/gli]] (gold standard, required for some regulated markets)
-- BMM Testlabs
-- eCOGRA
-
 ## Decision Rationale
 Crypto-friendly + fast. GLI if targeting additional regulated markets later.

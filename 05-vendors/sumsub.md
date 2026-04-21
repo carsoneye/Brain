@@ -24,10 +24,5 @@ Future — post-funding integration.
 ## Integration Shape
 Swaps into [[03-architecture/verification-levels]] policy table. API-driven, SDK for mobile/web.
 
-## Alternatives
-- Jumio
-- Onfido
-- Veriff
-
 ## Decision Rationale
 Industry standard for crypto gaming. Best conversion rates minimize user drop-off at KYC step.

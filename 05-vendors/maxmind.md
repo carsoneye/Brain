@@ -23,6 +23,3 @@ Free. Updated bi-weekly. IP-to-country resolution. No VPN detection.
 ## Integration Shape
 Local database file, server-side lookup.
 
-## Alternatives
-- MaxMind GeoIP2 (paid, more accurate, still no VPN detection)
-- [[05-vendors/geocomply]] (casino-grade)

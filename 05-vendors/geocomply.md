@@ -20,9 +20,5 @@ Casino industry standard. GLI-licensed for regulated markets. Required by multip
 ## Integration Shape
 SDK integration, server-side verification, continuous session monitoring.
 
-## Alternatives
-- MaxMind GeoLite2 (current, free tier — IP-only, no VPN detection)
-- MaxMind GeoIP2 (paid, still IP-only)
-
 ## Decision Rationale
 MaxMind free tier → GeoComply at real-money launch. GLI certification makes it the only serious option for regulated gaming.

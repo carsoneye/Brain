@@ -1,7 +1,7 @@
 {
   "userName": "",
   "enableBlocklist": true,
-  "allowExternalAccess": false,
+  "allowExternalAccess": true,
   "blockedCommands": {
     "unix": [
       "rm -rf",
@@ -56,7 +56,7 @@
     "~/Desktop",
     "~/Downloads"
   ],
-  "persistentExternalContextPaths": [],
+  "persistentExternalContextPaths": ["/Users/carsonidsinga/gamblino"],
   "environmentVariables": "",
   "envSnippets": [],
   "customContextLimits": {},

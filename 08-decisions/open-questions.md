@@ -12,6 +12,8 @@ Decisions deferred. Revisit as context develops.
 - **Daily top-up claim mechanic**: manual click vs automatic on first request? Recommendation pending Carson confirm.
 - **Welcome bonus values for testing**: locked at 10K/2.5K but flagged for revision based on Phase 8 feel.
 - ~~**ADR-0014 subject**~~: resolved — MaxMind GeoIP & VPN Detection. See [[03-architecture/adr-0014-summary]].
+- **`isUniqueViolation` cause-walk normalization**: `src/lib/auth/signup.ts` has shallow version (doesn't walk `err.cause` chain). Two files use the deep version (magic-link-first-load.ts, limits.ts). Needs shared helper at `src/lib/db/errors.ts`. Chore ticket, not blocking. `#phase/08 #priority/p2`
+- **Magic-link returning-user login events not captured**: NextAuth `events.signIn` callback has no request context, so geo capture requires plumbing request store through NextAuth internals. Gap for Phase 8b or Phase 11. `#phase/08 #priority/p2`
 
 
 ## Games

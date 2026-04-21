@@ -23,10 +23,5 @@ Fast integration, good developer experience, suitable for launch volumes.
 ## Integration Shape
 API-driven. Deposit callbacks, withdrawal API.
 
-## Alternatives
-- [[05-vendors/coinspaid]] (scale successor)
-- BitPay
-- Coinbase Commerce
-
 ## Decision Rationale
 Quick to integrate for launch. Transition to [[05-vendors/coinspaid]] at scale for lower fees and gaming-specific features.

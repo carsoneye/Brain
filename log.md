@@ -22,3 +22,22 @@ date: 2026-04-19
 - Three ADR mirror stubs created: 0012, 0013, 0014 (#status/draft pending T15 ship)
 - Two review patterns codified in decision log: unreachable-error-type clarity, evidence-over-code
 - MaxMind prod deployment flagged as open question for Phase 18
+
+## 2026-04-20
+- Conversational posture added to CLAUDE.md (interrogative/opinionated)
+- kepano/obsidian-skills installed (5 skills: defuddle, json-canvas, obsidian-bases, obsidian-cli, obsidian-markdown)
+- Vault authorship model captured: [[00-meta/vault-philosophy]]
+- Four-surface topology formalized: [[00-meta/agent-topology]]
+- Repo read-only protocol + processed manifest pattern: [[00-meta/repo-readonly-protocol]]
+- Chat instance start protocol: [[00-meta/chat-instance-start-protocol]]
+- CRITICAL_FACTS.md refreshed for memory-clear resilience
+- Sandbox fix: `allowExternalAccess=true`, gamblino added to `persistentExternalContextPaths`
+- Symlink loop documented (`.brain/` ↔ `99-repo-readonly/` — do not recurse)
+- **First handoff sweep (manifest pattern live test)**:
+  - T7 processed (cad182a): account-event + geo writers on signup/signin/logout. Unique partial index dedup pattern, IP trust order fix, audit-failure-tolerant boundaries. 100 tests.
+  - T5 processed (db17dde): wallet-limits enforcement. ADR-0016 shipped. Wager + deposit enforced; loss + session scaffolded. SAVEPOINT pattern, limit_breach_rejected outside rolled-back tx. 127 tests.
+  - ADR-0016 mirror updated from draft to active
+  - RG invariant note updated with four-limit-kind enforcement table
+  - Two new open questions: isUniqueViolation cause-walk chore, magic-link returning-user login gap
+  - Five decision-log entries from T7+T5 architectural decisions
+- Orphaned root-level `handoffs-outbound/` deleted (canonical: `00-meta/handoffs-outbound/`)

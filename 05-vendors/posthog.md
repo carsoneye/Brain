@@ -20,7 +20,3 @@ Unlimited (self-hosted).
 ## Integration Shape
 JavaScript SDK, event tracking API.
 
-## Alternatives
-- Mixpanel
-- Amplitude
-- Plausible

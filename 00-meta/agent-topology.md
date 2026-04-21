@@ -74,6 +74,25 @@ Brain vault/                       # Brain's home
 4. **STATE.md is the ground-truth contract** — when it disagrees with vault, repo wins for engineering facts.
 5. **Processed handoffs tracked via manifest** — `00-meta/handoffs-outbound/processed-manifest.md` (append-only). Execution archives originals at its leisure.
 
+## Symlink Loop — Do Not Recurse
+
+Two symlinks create a bidirectional read loop:
+
+```
+gamblino/.brain/  →  ~/dump/Main Projects/Brain/   (vault)
+Brain/99-repo-readonly/  →  /Users/carsonidsinga/gamblino   (repo)
+```
+
+This is **self-referential by design**. Each surface needs only one-hop read access into the other. The loop is safe because:
+- Brain reads `99-repo-readonly/handoffs/to-brain/` and `99-repo-readonly/docs/adr/` — never recurses into `99-repo-readonly/.brain/`
+- Execution reads `.brain/CLAUDE.md` and `.brain/08-decisions/decision-log.md` — never recurses into `.brain/99-repo-readonly/`
+
+**Rule: no recursive filesystem walks through either symlink.** Any future tool that scans the filesystem — biome config, tsconfig include paths, documentation generators, backup scripts, `fd`/`find` without depth limits — must exclude:
+- `.brain/` on the repo side
+- `99-repo-readonly/` on the vault side
+
+Violation = infinite loop or duplicate file processing. This invariant is silent until violated.
+
 ## Related
 
 - [[00-meta/repo-readonly-protocol]]
